@@ -45,12 +45,12 @@ public struct AwsStandardRegionalEndpointsTrait: StaticTrait {
         public let fips: Bool?
         public let signingRegion: String?
     }
-    public let partitionSpecialCase: [String: [PartitionSpecialCase]]?
-    public let regionSpecialCase: [String: [RegionSpecialCase]]?
+    public let partitionSpecialCases: [String: [PartitionSpecialCase]]?
+    public let regionSpecialCases: [String: [RegionSpecialCase]]?
 
-    public init(partitionSpecialCase: [String: [PartitionSpecialCase]]? = nil, regionSpecialCase: [String: [RegionSpecialCase]]? = nil) {
-        self.partitionSpecialCase = partitionSpecialCase
-        self.regionSpecialCase = regionSpecialCase
+    public init(partitionSpecialCases: [String: [PartitionSpecialCase]]? = nil, regionSpecialCases: [String: [RegionSpecialCase]]? = nil) {
+        self.partitionSpecialCases = partitionSpecialCases
+        self.regionSpecialCases = regionSpecialCases
     }
 }
 
