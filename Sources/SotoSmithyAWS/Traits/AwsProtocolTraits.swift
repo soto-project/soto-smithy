@@ -23,25 +23,38 @@ import SotoSmithy
 /// status codes.
 public struct AwsProtocolsRestJson1Trait: StaticTrait {
     public static let staticName: ShapeId = "aws.protocols#restJson1"
-    public var selector: Selector { return TypeSelector<ServiceShape>() }
+    public var selector: Selector { TypeSelector<ServiceShape>() }
 }
 
 /// Adds support for an HTTP protocol that sends POST requests and responses with JSON documents.
 public struct AwsProtocolsAwsJson1_1Trait: StaticTrait {
     public static let staticName: ShapeId = "aws.protocols#awsJson1_1"
-    public var selector: Selector { return TypeSelector<ServiceShape>() }
+    public var selector: Selector { TypeSelector<ServiceShape>() }
 }
 
 /// Adds support for an HTTP protocol that sends POST requests and responses with JSON documents.
 public struct AwsProtocolsAwsJson1_0Trait: StaticTrait {
     public static let staticName: ShapeId = "aws.protocols#awsJson1_0"
-    public var selector: Selector { return TypeSelector<ServiceShape>() }
+    public var selector: Selector { TypeSelector<ServiceShape>() }
 }
 
 /// Adds support for an HTTP protocol that sends requests in the query string and responses in XML documents.
 public struct AwsProtocolsAwsQueryTrait: StaticTrait {
     public static let staticName: ShapeId = "aws.protocols#awsQuery"
-    public var selector: Selector { return TypeSelector<ServiceShape>() }
+    public var selector: Selector { TypeSelector<ServiceShape>() }
+}
+
+/// Adds support for an RPC-based protocol over HTTP that sends requests and responses with CBOR payloads.
+public struct SmithyProtocolsRPCv2CBORTrait: StaticTrait {
+    public static let staticName: ShapeId = "smithy.protocols#rpcv2Cbor"
+    public var selector: Selector { TypeSelector<ServiceShape>() }
+    public var http: [String]?
+    public var eventStreamHTTP: [String]?
+
+    public init(http: [String]? = nil, eventStreamHTTP: [String]? = nil) {
+        self.http = http
+        self.eventStreamHTTP = eventStreamHTTP
+    }
 }
 
 /// Provides a custom "Code" value for awsQuery errors and an HTTP response code. The "Code" of an
@@ -80,19 +93,19 @@ public struct AwsProtocolsAwsQueryCompatibleTrait: StaticTrait {
 ///  and responses in XML documents. This protocol is an Amazon EC2-specific extension of the awsQuery protocol.
 public struct AwsProtocolsEc2QueryTrait: StaticTrait {
     public static let staticName: ShapeId = "aws.protocols#ec2Query"
-    public var selector: Selector { return TypeSelector<ServiceShape>() }
+    public var selector: Selector { TypeSelector<ServiceShape>() }
 }
 
 /// Adds support for an HTTP-based protocol that sends XML requests and responses.
 public struct AwsProtocolsRestXmlTrait: StaticTrait {
     public static let staticName: ShapeId = "aws.protocols#restXml"
-    public var selector: Selector { return TypeSelector<ServiceShape>() }
+    public var selector: Selector { TypeSelector<ServiceShape>() }
 }
 
 /// Allows a serialized query key to differ from a structure member name when used in the model.
 public struct AwsProtocolsEc2QueryNameTrait: SingleValueTrait {
     public static let staticName: ShapeId = "aws.protocols#ec2QueryName"
-    public var selector: Selector { return TypeSelector<MemberShape>() }
+    public var selector: Selector { TypeSelector<MemberShape>() }
     public var value: String
     public init(value: String) {
         self.value = value
