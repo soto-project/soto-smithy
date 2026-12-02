@@ -35,18 +35,18 @@ public struct AwsStandardRegionalEndpointsTrait: StaticTrait {
     public static let staticName: ShapeId = "aws.endpoints#standardRegionalEndpoints"
     public var selector: Selector { TypeSelector<ServiceShape>() }
     public struct PartitionSpecialCase: Decodable {
-        let endpoint: String
-        let dualStack: Bool?
-        let fips: Bool?
+        public let endpoint: String
+        public let dualStack: Bool?
+        public let fips: Bool?
     }
     public struct RegionSpecialCase: Decodable {
-        let endpoint: String
-        let dualStack: Bool?
-        let fips: Bool?
-        let signingRegion: String?
+        public let endpoint: String
+        public let dualStack: Bool?
+        public let fips: Bool?
+        public let signingRegion: String?
     }
-    public var partitionSpecialCase: [String: [PartitionSpecialCase]]?
-    public var regionSpecialCase: [String: [RegionSpecialCase]]?
+    public let partitionSpecialCase: [String: [PartitionSpecialCase]]?
+    public let regionSpecialCase: [String: [RegionSpecialCase]]?
 
     public init(partitionSpecialCase: [String: [PartitionSpecialCase]]? = nil, regionSpecialCase: [String: [RegionSpecialCase]]? = nil) {
         self.partitionSpecialCase = partitionSpecialCase
@@ -60,13 +60,13 @@ public struct AwsStandardPartitionalEndpointsTrait: StaticTrait {
     public static let staticName: ShapeId = "aws.endpoints#standardPartitionalEndpoints"
     public var selector: Selector { TypeSelector<ServiceShape>() }
     public struct PartitionEndpointSpecialCase: Decodable {
-        let endpoint: String?
-        let region: String?
-        let dualStack: Bool?
-        let fips: Bool?
+        public let endpoint: String?
+        public let region: String?
+        public let dualStack: Bool?
+        public let fips: Bool?
     }
-    let endpointPatternType: String
-    let partitionEndpointSpecialCases: [String: [PartitionEndpointSpecialCase]]?
+    public let endpointPatternType: String
+    public let partitionEndpointSpecialCases: [String: [PartitionEndpointSpecialCase]]?
 
     public init(endpointPatternType: String, partitionEndpointSpecialCases: [String: [PartitionEndpointSpecialCase]]? = nil) {
         self.endpointPatternType = endpointPatternType
