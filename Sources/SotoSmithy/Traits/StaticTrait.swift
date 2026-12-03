@@ -25,6 +25,6 @@ extension StaticTrait {
         return value
     }
 
-    public var traitName: ShapeId { return Self.staticName }
+    public var traitName: ShapeId { Self.staticName }
     static var traitSelector: Selector { TraitSelector<Self>() }
 }

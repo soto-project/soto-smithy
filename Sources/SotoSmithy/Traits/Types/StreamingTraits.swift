@@ -38,27 +38,35 @@ public struct RequiresLengthTrait: StaticTrait {
 /// Binds a member of a structure to be serialized as an event header when sent through an event stream.
 public struct EventHeaderTrait: StaticTrait {
     public static let staticName: ShapeId = "smithy.api#eventHeader"
-    public var selector: Selector { TargetSelector(OrSelector(
-        TypeSelector<BooleanShape>(),
-        TypeSelector<ByteShape>(),
-        TypeSelector<ShortShape>(),
-        TypeSelector<IntegerShape>(),
-        TypeSelector<LongShape>(),
-        TypeSelector<BlobShape>(),
-        TypeSelector<StringShape>(),
-        TypeSelector<TimestampShape>()
-    )) }
+    public var selector: Selector {
+        TargetSelector(
+            OrSelector(
+                TypeSelector<BooleanShape>(),
+                TypeSelector<ByteShape>(),
+                TypeSelector<ShortShape>(),
+                TypeSelector<IntegerShape>(),
+                TypeSelector<LongShape>(),
+                TypeSelector<BlobShape>(),
+                TypeSelector<StringShape>(),
+                TypeSelector<TimestampShape>()
+            )
+        )
+    }
     public init() {}
 }
 
 /// Binds a member of a structure to be serialized as the payload of an event sent through an event stream.
 public struct EventPayloadTrait: StaticTrait {
     public static let staticName: ShapeId = "smithy.api#eventPayload"
-    public var selector: Selector { TargetSelector(OrSelector(
-        TypeSelector<BlobShape>(),
-        TypeSelector<StringShape>(),
-        TypeSelector<StructureShape>(),
-        TypeSelector<UnionShape>()
-    )) }
+    public var selector: Selector {
+        TargetSelector(
+            OrSelector(
+                TypeSelector<BlobShape>(),
+                TypeSelector<StringShape>(),
+                TypeSelector<StructureShape>(),
+                TypeSelector<UnionShape>()
+            )
+        )
+    }
     public init() {}
 }

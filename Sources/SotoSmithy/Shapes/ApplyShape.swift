@@ -15,6 +15,6 @@
 /// Shape used to represent apply type shapes. This shape is not public as it is processed while we are decoding
 /// a Model.
 class ApplyShape: Shape {
-    public static var type: String { return "apply" }
+    public static var type: String { "apply" }
     var traits: TraitList?
 }

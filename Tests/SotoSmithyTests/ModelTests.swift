@@ -12,8 +12,9 @@
 //
 //===----------------------------------------------------------------------===//
 
-@testable import SotoSmithy
 import XCTest
+
+@testable import SotoSmithy
 
 class ModelTests: XCTestCase {
     func testVersion() throws {
@@ -24,15 +25,15 @@ class ModelTests: XCTestCase {
 
     func testShapesType() throws {
         let json = """
-        {
-            "smithy": "1.0",
-            "shapes": {
-                "smithy.example#Blob": {
-                    "type": "blob"
+            {
+                "smithy": "1.0",
+                "shapes": {
+                    "smithy.example#Blob": {
+                        "type": "blob"
+                    }
                 }
             }
-        }
-        """
+            """
         let model = try Smithy().decodeAST(from: Data(json.utf8))
         try model.validate()
         XCTAssertEqual(model.version, "1.0")
@@ -41,18 +42,18 @@ class ModelTests: XCTestCase {
 
     func testTraits() throws {
         let json = """
-        {
-            "smithy": "1.0",
-            "shapes": {
-                "smithy.example#Blob": {
-                    "type": "blob",
-                    "traits": {
-                        "smithy.api#internal": {}
+            {
+                "smithy": "1.0",
+                "shapes": {
+                    "smithy.example#Blob": {
+                        "type": "blob",
+                        "traits": {
+                            "smithy.api#internal": {}
+                        }
                     }
                 }
             }
-        }
-        """
+            """
         let model = try Smithy().decodeAST(from: Data(json.utf8))
         try model.validate()
         XCTAssertEqual(model.version, "1.0")
@@ -62,87 +63,87 @@ class ModelTests: XCTestCase {
 
     func testSamplePaginatedTraits() throws {
         let json = """
-        {
-            "smithy": "1.0",
-            "shapes": {
-                "smithy.example#GetFoos": {
-                    "type": "operation",
-                    "input": {
-                        "target": "smithy.example#GetFoosInput"
-                    },
-                    "output": {
-                        "target": "smithy.example#GetFoosOutput"
-                    },
-                    "traits": {
-                        "smithy.api#readonly": {},
-                        "smithy.api#paginated": {
-                            "inputToken": "nextToken",
-                            "outputToken": "nextToken",
-                            "pageSize": "maxResults",
-                            "items": "foos"
-                        }
-                    }
-                },
-                "smithy.example#GetFoosInput": {
-                    "type": "structure",
-                    "members": {
-                        "maxResults": {
-                            "target": "smithy.api#Integer"
+            {
+                "smithy": "1.0",
+                "shapes": {
+                    "smithy.example#GetFoos": {
+                        "type": "operation",
+                        "input": {
+                            "target": "smithy.example#GetFoosInput"
                         },
-                        "nextToken": {
-                            "target": "smithy.api#String"
-                        }
-                    }
-                },
-                "smithy.example#GetFoosOutput": {
-                    "type": "structure",
-                    "members": {
-                        "nextToken": {
-                            "target": "smithy.api#String"
+                        "output": {
+                            "target": "smithy.example#GetFoosOutput"
                         },
-                        "foos": {
-                            "target": "smithy.example#StringList",
-                            "traits": {
-                                "smithy.api#required": {}
+                        "traits": {
+                            "smithy.api#readonly": {},
+                            "smithy.api#paginated": {
+                                "inputToken": "nextToken",
+                                "outputToken": "nextToken",
+                                "pageSize": "maxResults",
+                                "items": "foos"
                             }
                         }
-                    }
-                },
-                "smithy.example#StringList": {
-                    "type": "list",
-                    "member": {
-                        "target": "smithy.api#String"
+                    },
+                    "smithy.example#GetFoosInput": {
+                        "type": "structure",
+                        "members": {
+                            "maxResults": {
+                                "target": "smithy.api#Integer"
+                            },
+                            "nextToken": {
+                                "target": "smithy.api#String"
+                            }
+                        }
+                    },
+                    "smithy.example#GetFoosOutput": {
+                        "type": "structure",
+                        "members": {
+                            "nextToken": {
+                                "target": "smithy.api#String"
+                            },
+                            "foos": {
+                                "target": "smithy.example#StringList",
+                                "traits": {
+                                    "smithy.api#required": {}
+                                }
+                            }
+                        }
+                    },
+                    "smithy.example#StringList": {
+                        "type": "list",
+                        "member": {
+                            "target": "smithy.api#String"
+                        }
                     }
                 }
             }
-        }
-        """
+            """
         let model = try Smithy().decodeAST(from: Data(json.utf8))
         try model.validate()
     }
 
     func testApplyShape() throws {
         let json = """
-        {
-            "smithy": "1.0",
-            "shapes": {
-                "smithy.example#Struct": {
-                    "type": "structure",
-                    "members": {
-                        "foo": {
-                            "target": "smithy.api#String"
+            {
+                "smithy": "1.0",
+                "shapes": {
+                    "smithy.example#Struct": {
+                        "type": "structure",
+                        "members": {
+                            "foo": {
+                                "target": "smithy.api#String"
+                            }
                         }
-                    }
-                },
-                "smithy.example#Struct$foo": {
-                    "type": "apply",
-                    "traits": {
-                        "smithy.api#documentation": "My documentation string"
+                    },
+                    "smithy.example#Struct$foo": {
+                        "type": "apply",
+                        "traits": {
+                            "smithy.api#documentation": "My documentation string"
+                        }
                     }
                 }
             }
-        }
-        """
+            """
         let model = try Smithy().decodeAST(from: Data(json.utf8))
         try model.validate()
         let structure = model.shape(for: ShapeId(rawValue: "smithy.example#Struct")) as? StructureShape

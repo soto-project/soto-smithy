@@ -213,8 +213,8 @@ extension Smithy {
                     try state.parser.expect(.grammar(":"))
                     let value = try parseValue(state)
                     if traits.count > 0,
-                       var dictionary = value as? [String: Any],
-                       dictionary["target"] != nil
+                        var dictionary = value as? [String: Any],
+                        dictionary["target"] != nil
                     {
                         dictionary["traits"] = traits
                         members[string] = dictionary
@@ -411,7 +411,7 @@ extension Smithy {
     }
 
     func parseDictionary(_ state: ParserState) throws -> [Substring: Any] {
-        return try self.parseMappedValues(state, endToken: .grammar("}"))
+        try self.parseMappedValues(state, endToken: .grammar("}"))
     }
 
     func parseArray(_ state: ParserState) throws -> [Any] {
@@ -486,7 +486,8 @@ extension Smithy {
              state.parser.skip(while: .newline)
              try state.parser.expect(endToken)
              return true
-         } */ else {
+         } */
+        else {
             throw ParserError.unexpectedToken(nextToken)
         }
     }
@@ -529,7 +530,7 @@ extension Smithy {
 
     /// Used by Apply when applying traits to already defined shapes
     func mergeDictionaries<S: StringProtocol>(_ lhs: [S: Any], _ rhs: [S: Any]) -> [S: Any] {
-        return lhs.merging(rhs) { lhs, rhs in
+        lhs.merging(rhs) { lhs, rhs in
             if let lhsDict = lhs as? [String: Any], let rhsDict = rhs as? [String: Any] {
                 return mergeDictionaries(lhsDict, rhsDict)
             } else if let lhsDict = lhs as? [Substring: Any], let rhsDict = rhs as? [Substring: Any] {
@@ -583,8 +584,8 @@ extension Smithy {
             }
         }
 
-        static func unexpectedToken(_ token: Tokenizer.Token) -> Self { return .init("Unexpected token \(token)") }
-        static var overflow: Self { return .init("File ended unexpectedly") }
-        static func unattachedTraits() -> Self { return .init("Traits not attached to a shape") }
+        static func unexpectedToken(_ token: Tokenizer.Token) -> Self { .init("Unexpected token \(token)") }
+        static var overflow: Self { .init("File ended unexpectedly") }
+        static func unattachedTraits() -> Self { .init("Traits not attached to a shape") }
     }
 }

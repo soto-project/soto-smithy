@@ -90,13 +90,15 @@ public struct RecommendedTrait: StaticTrait {
 /// Indicates that the data stored in the shape or member is sensitive and MUST be handled with care.
 public struct SensitiveTrait: StaticTrait {
     public static let staticName: ShapeId = "smithy.api#sensitive"
-    public var selector: Selector { NotSelector(
-        OrSelector(
-            TypeSelector<OperationShape>(),
-            TypeSelector<ServiceShape>(),
-            TypeSelector<ResourceShape>()
+    public var selector: Selector {
+        NotSelector(
+            OrSelector(
+                TypeSelector<OperationShape>(),
+                TypeSelector<ServiceShape>(),
+                TypeSelector<ResourceShape>()
+            )
         )
-    ) }
+    }
     public init() {}
 }
 

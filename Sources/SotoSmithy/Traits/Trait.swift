@@ -23,7 +23,7 @@ public protocol Trait {
 }
 
 extension Trait {
-    public var selector: Selector { return AllSelector() }
+    public var selector: Selector { AllSelector() }
     public func validate(using model: Model, shape: Shape) throws {
         guard self.selector.select(using: model, shape: shape) else {
             throw Smithy.ValidationError(reason: "Trait \(traitName) cannot be applied to shape **")

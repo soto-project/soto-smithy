@@ -38,21 +38,21 @@ public struct TraitList: Codable {
     /// - Parameter type: Trait type
     /// - Returns: Trait if found
     public func trait<T: StaticTrait>(type: T.Type) -> T? {
-        return self.traits[T.staticName].map { $0 as! T }
+        self.traits[T.staticName].map { $0 as! T }
     }
 
     /// Return if trait is in list
     /// - Parameter type: Trait type
     /// - Returns: Is trait in the list
     public func hasTrait(type: StaticTrait.Type) -> Bool {
-        return self.traits[type.staticName] != nil
+        self.traits[type.staticName] != nil
     }
 
     /// Return trait with name from list if it exists
     /// - Parameter named: Trait nam
     /// - Returns: Trait if found
     public func trait(named: ShapeId) -> Trait? {
-        return self.traits[named]
+        self.traits[named]
     }
 
     /// Add trait to list
@@ -99,7 +99,7 @@ public struct TraitList: Codable {
 
     private struct CodingKeys: CodingKey {
         var stringValue: String
-        var intValue: Int? { return nil }
+        var intValue: Int? { nil }
 
         init?(stringValue: String) {
             self.stringValue = stringValue
@@ -123,6 +123,6 @@ extension TraitList: Sequence {
     public typealias Iterator = Dictionary<ShapeId, Trait>.Values.Iterator
 
     public func makeIterator() -> Iterator {
-        return self.traits.values.makeIterator()
+        self.traits.values.makeIterator()
     }
 }

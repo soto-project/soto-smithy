@@ -32,7 +32,8 @@ public class Model: Decodable {
             // Apply changes from AppyShapes
             for shape in decodedShapes {
                 guard let applyShape = shape.value.value as? ApplyShape,
-                      let traitsToApply = applyShape.traits else { continue }
+                    let traitsToApply = applyShape.traits
+                else { continue }
                 let applyToShapeId = ShapeId(rawValue: shape.key)
                 // assume shapes are members as we cannot have two keys the same in one Smithy JSON file
                 guard let member = applyToShapeId.member else { continue }
@@ -80,7 +81,7 @@ public class Model: Decodable {
     /// - Parameter selector: Selector to match shapes
     /// - Returns: Map of shapeIds to Shapes that match selector
     public func select(with selector: Selector) -> [ShapeId: Shape] {
-        return self.shapes.compactMapValues { selector.select(using: self, shape: $0) ? $0 : nil }
+        self.shapes.compactMapValues { selector.select(using: self, shape: $0) ? $0 : nil }
     }
 
     /// Return shapes from model that are matched by Selector IDL string.
@@ -98,7 +99,7 @@ public class Model: Decodable {
     /// - Parameter shapeType: Shape type to match
     /// - Returns: Map of shapeIds to Shapes that match shape
     public func select<S: Shape>(type shapeType: S.Type) -> [ShapeId: S] {
-        return self.shapes.compactMapValues { $0 as? S }
+        self.shapes.compactMapValues { $0 as? S }
     }
 
     /// Add trait to shape. This function will also match shape members if shape id is referencing a shape member
