@@ -12,8 +12,9 @@
 //
 //===----------------------------------------------------------------------===//
 
-@testable import SotoSmithy
 import XCTest
+
+@testable import SotoSmithy
 
 class TokenizerTests: XCTestCase {
     func testTokens() throws {
@@ -45,9 +46,9 @@ class TokenizerTests: XCTestCase {
 
     func testNewline() throws {
         let string = """
-        namespace soto.example
-        @testTrait("test string)
-        """
+            namespace soto.example
+            @testTrait("test string)
+            """
         XCTAssertThrowsError(_ = try Tokenizer().tokenize(string)) { error in
             switch error {
             case let error as Tokenizer.Error where error.errorType == .unterminatedString:
@@ -81,20 +82,20 @@ class TokenizerTests: XCTestCase {
 
     func testComment() throws {
         let string = """
-        namespace soto.example
-        // my string
-        string MyString
-        """
+            namespace soto.example
+            // my string
+            string MyString
+            """
         let tokens = try Tokenizer().tokenize(string)
         XCTAssertEqual(tokens[3].type, .token("string"))
     }
 
     func testDocumentationComment() throws {
         let string = """
-        namespace soto.example
-        /// my string
-        string MyString
-        """
+            namespace soto.example
+            /// my string
+            string MyString
+            """
         let tokens = try Tokenizer().tokenize(string)
         XCTAssertEqual(tokens[3].type, .documentationComment("my string"))
     }
@@ -111,50 +112,56 @@ class TokenizerTests: XCTestCase {
     }
 
     func testBlockTextErrors() {
-        self.testBlockTextError(text: """
-        @trait(\"""
-         new line
-          \"""
-        string MyString
-        """)
-        self.testBlockTextError(text: """
-        @trait(\"""new line
-          \"""
-        string MyString
-        """)
-        self.testBlockTextError(text: """
-        @trait(\"""
-          new line\"""
-        string MyString
-        """)
+        self.testBlockTextError(
+            text: """
+                @trait(\"""
+                 new line
+                  \"""
+                string MyString
+                """
+        )
+        self.testBlockTextError(
+            text: """
+                @trait(\"""new line
+                  \"""
+                string MyString
+                """
+        )
+        self.testBlockTextError(
+            text: """
+                @trait(\"""
+                  new line\"""
+                string MyString
+                """
+        )
     }
 
     func testBlockText() throws {
         let string = """
-        @trait(\"""
-        block text
+            @trait(\"""
+            block text
 
-        new line
-        \"""
-        string MyString
-        """
+            new line
+            \"""
+            string MyString
+            """
         let tokens = try Tokenizer().tokenize(string)
         XCTAssertEqual(tokens[2].type, .string("block text\n\nnew line"))
         let string2 = """
-        @trait(\"""
-          block \\
-          text
+            @trait(\"""
+              block \\
+              text
 
-          new line
-          \"""
-        string MyString
-        """
+              new line
+              \"""
+            string MyString
+            """
         let tokens2 = try Tokenizer().tokenize(string2)
         XCTAssertEqual(tokens2[2].type, .string("block text\n\nnew line"))
         let test = """
-        hello \
-        goodbye
-        """
+            hello \
+            goodbye
+            """
         print(test)
     }
 }

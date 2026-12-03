@@ -16,7 +16,7 @@
 public struct AllSelector: Selector {
     public init() {}
     public func select(using model: Model, shape: Shape) -> Bool {
-        return true
+        true
     }
 }
 
@@ -28,7 +28,7 @@ public struct NotSelector: Selector {
     }
 
     public func select(using model: Model, shape: Shape) -> Bool {
-        return !self.selector.select(using: model, shape: shape)
+        !self.selector.select(using: model, shape: shape)
     }
 }
 

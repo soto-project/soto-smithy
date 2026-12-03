@@ -16,7 +16,7 @@
 struct DecodableShape: Decodable {
     var value: Shape
     var traits: TraitList? {
-        get { return self.value.traits }
+        get { self.value.traits }
         set { self.value.traits = newValue }
     }
 

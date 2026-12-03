@@ -12,17 +12,18 @@
 //
 //===----------------------------------------------------------------------===//
 
+import XCTest
+
 @testable import SotoSmithy
 @testable import SotoSmithyAWS
-import XCTest
 
 class ParserTests: XCTestCase {
     func testShapeLoad() throws {
         let smithy = """
-        namespace soto.example
+            namespace soto.example
 
-        string MyString
-        """
+            string MyString
+            """
         let model = try Smithy().parse(smithy)
         XCTAssertNoThrow(try model.validate())
         XCTAssert(model.shape(for: "soto.example#MyString") is StringShape)
@@ -30,9 +31,9 @@ class ParserTests: XCTestCase {
 
     func testMetadataLoad() throws {
         let smithy = """
-        metadata "test" = "test string" // with speech marks
-        metadata greeting = "hello" // without speech marks
-        """
+            metadata "test" = "test string" // with speech marks
+            metadata greeting = "hello" // without speech marks
+            """
         let model = try Smithy().parse(smithy)
         XCTAssertNoThrow(try model.validate())
         XCTAssertEqual(model.metadata["test"].string, "test string")
@@ -41,8 +42,8 @@ class ParserTests: XCTestCase {
 
     func testMetadataArrayLoad() throws {
         let smithy = """
-        metadata "testArray" = [1,2,3]
-        """
+            metadata "testArray" = [1,2,3]
+            """
         let model = try Smithy().parse(smithy)
         XCTAssertNoThrow(try model.validate())
         XCTAssertEqual(model.metadata["testArray"][0].int, 1)
@@ -52,12 +53,12 @@ class ParserTests: XCTestCase {
 
     func testMetadataDictionaryLoad() throws {
         let smithy = """
-        metadata "testMap" = {
-            string: "string",
-            "integer": "integer"
-        }
-        namespace soto.example
-        """
+            metadata "testMap" = {
+                string: "string",
+                "integer": "integer"
+            }
+            namespace soto.example
+            """
         let model = try Smithy().parse(smithy)
         XCTAssertNoThrow(try model.validate())
         XCTAssertEqual(model.metadata["testMap"]["string"].string, "string")
@@ -66,18 +67,18 @@ class ParserTests: XCTestCase {
 
     func testComplexMetadata() throws {
         let smithy = """
-        metadata foo = {
-            hello: 123,
-            "foo": "456",
-            testing: \"""
-                Hello!
-                \""",
-            an_array: [10.5],
-            nested-object: {
-                hello-there$: true
-            }, // <-- Trailing comma
-        }
-        """
+            metadata foo = {
+                hello: 123,
+                "foo": "456",
+                testing: \"""
+                    Hello!
+                    \""",
+                an_array: [10.5],
+                nested-object: {
+                    hello-there$: true
+                }, // <-- Trailing comma
+            }
+            """
         let model = try Smithy().parse(smithy)
         XCTAssertNoThrow(try model.validate())
         XCTAssertEqual(model.metadata["foo"]["hello"].int, 123)
@@ -89,11 +90,11 @@ class ParserTests: XCTestCase {
 
     func testListLoad() throws {
         let smithy = """
-        namespace soto.example
-        list MyList {
-            member: String
-        }
-        """
+            namespace soto.example
+            list MyList {
+                member: String
+            }
+            """
         let model = try Smithy().parse(smithy)
         XCTAssertNoThrow(try model.validate())
         let shape = model.shape(for: "soto.example#MyList")
@@ -104,12 +105,12 @@ class ParserTests: XCTestCase {
 
     func testStructureLoad() throws {
         let smithy = """
-        namespace soto.example
-        structure MyStructure {
-            testString: String,
-            testInteger: Integer,
-        }
-        """
+            namespace soto.example
+            structure MyStructure {
+                testString: String,
+                testInteger: Integer,
+            }
+            """
         let model = try Smithy().parse(smithy)
         XCTAssertNoThrow(try model.validate())
         let shape = model.shape(for: "soto.example#MyStructure")
@@ -121,15 +122,15 @@ class ParserTests: XCTestCase {
 
     func testMapLoad() throws {
         let smithy = """
-        namespace soto.example
-        structure MyStructure {
-            testString: String
-        }
-        map MyMap {
-            key: String,
-            value: MyStructure
-        }
-        """
+            namespace soto.example
+            structure MyStructure {
+                testString: String
+            }
+            map MyMap {
+                key: String,
+                value: MyStructure
+            }
+            """
         let model = try Smithy().parse(smithy)
         XCTAssertNoThrow(try model.validate())
         let shape = model.shape(for: "soto.example#MyMap")
@@ -141,25 +142,25 @@ class ParserTests: XCTestCase {
 
     func testServiceLoad() throws {
         let smithy = """
-        namespace soto.example
-        service MyService {
-            version: "2017-02-11",
-            operations: [GetServerTime],
-        }
-        @readonly
-        operation GetServerTime {
-        }
-        """
+            namespace soto.example
+            service MyService {
+                version: "2017-02-11",
+                operations: [GetServerTime],
+            }
+            @readonly
+            operation GetServerTime {
+            }
+            """
         let model = try Smithy().parse(smithy)
         XCTAssertNoThrow(try model.validate())
     }
 
     func testSimpleTrait() throws {
         let smithy = """
-        namespace soto.example
-        @sensitive
-        string MyString
-        """
+            namespace soto.example
+            @sensitive
+            string MyString
+            """
         let model = try Smithy().parse(smithy)
         XCTAssertNoThrow(try model.validate())
         let shape = try XCTUnwrap(model.shape(for: "soto.example#MyString"))
@@ -168,10 +169,10 @@ class ParserTests: XCTestCase {
 
     func testSingleValueTrait() throws {
         let smithy = """
-        namespace soto.example
-        @documentation("string value")
-        string MyString
-        """
+            namespace soto.example
+            @documentation("string value")
+            string MyString
+            """
         let model = try Smithy().parse(smithy)
         XCTAssertNoThrow(try model.validate())
         let shape = try XCTUnwrap(model.shape(for: "soto.example#MyString"))
@@ -181,12 +182,12 @@ class ParserTests: XCTestCase {
 
     func testMultipleValueTrait() throws {
         let smithy = """
-        namespace soto.example
-        @length(min: 0, max: 10)
-        list MyList {
-            member: String
-        }
-        """
+            namespace soto.example
+            @length(min: 0, max: 10)
+            list MyList {
+                member: String
+            }
+            """
         let model = try Smithy().parse(smithy)
         XCTAssertNoThrow(try model.validate())
         let shape = try XCTUnwrap(model.shape(for: "soto.example#MyList"))
@@ -197,12 +198,12 @@ class ParserTests: XCTestCase {
 
     func testMemberTrait() throws {
         let smithy = """
-        namespace soto.example
-        structure MyString {
-            @required @sensitive
-            value: String
-        }
-        """
+            namespace soto.example
+            structure MyString {
+                @required @sensitive
+                value: String
+            }
+            """
         let model = try Smithy().parse(smithy)
         XCTAssertNoThrow(try model.validate())
         let shape = try XCTUnwrap(model.shape(for: "soto.example#MyString$value"))
@@ -211,14 +212,14 @@ class ParserTests: XCTestCase {
 
     func testDocumentationComment() throws {
         let smithy = """
-        namespace soto.example
-        /// my string
-        structure MyString {
-            /// string value
-            @required
-            value: String
-        }
-        """
+            namespace soto.example
+            /// my string
+            structure MyString {
+                /// string value
+                @required
+                value: String
+            }
+            """
         let model = try Smithy().parse(smithy)
         XCTAssertNoThrow(try model.validate())
         let myString = try XCTUnwrap(model.shape(for: "soto.example#MyString"))
@@ -231,11 +232,11 @@ class ParserTests: XCTestCase {
 
     func testApply() throws {
         let smithy = """
-        namespace soto.example
+            namespace soto.example
 
-        string MyString
-        apply MyString @documentation("test")
-        """
+            string MyString
+            apply MyString @documentation("test")
+            """
         let model = try Smithy().parse(smithy)
         XCTAssertNoThrow(try model.validate())
         let myStringValue = try XCTUnwrap(model.shape(for: "soto.example#MyString"))
@@ -244,14 +245,14 @@ class ParserTests: XCTestCase {
 
     func testUse() throws {
         let smithy = """
-        namespace soto.example
-        use aws.api#service
-        @service(sdkId: "my-service", arnNamespace: "*")
-        service MyService {
-            version: "2020-10-10",
-            operations: []
-        }
-        """
+            namespace soto.example
+            use aws.api#service
+            @service(sdkId: "my-service", arnNamespace: "*")
+            service MyService {
+                version: "2020-10-10",
+                operations: []
+            }
+            """
         Smithy.registerAWSTraits()
         let model = try Smithy().parse(smithy)
         XCTAssertNoThrow(try model.validate())
@@ -259,111 +260,111 @@ class ParserTests: XCTestCase {
 
     func testTraitTrait() throws {
         let smithy = """
-        namespace smithy.example
+            namespace smithy.example
 
-        /// A trait that has members.
-        @trait(selector: "string")
-        structure structuredTrait {
-            @required
-            lorem: String,
+            /// A trait that has members.
+            @trait(selector: "string")
+            structure structuredTrait {
+                @required
+                lorem: String,
 
-            @required
-            ipsum: String,
+                @required
+                ipsum: String,
 
-            dolor: MyMap,
-        }
-        @trait
-        string stringTrait
+                dolor: MyMap,
+            }
+            @trait
+            string stringTrait
 
-        list MyList {
-            member: Integer
-        }
+            list MyList {
+                member: Integer
+            }
 
-        map MyMap {
-            key: String,
-            value: MyList
-        }
+            map MyMap {
+                key: String,
+                value: MyList
+            }
 
-        // Apply the structuredTrait to the string.
-        @structuredTrait(
-            lorem: "This is a custom trait!",
-            ipsum: "lorem and ipsum are both required values.",
-            dolor: {"first": [1,2], "second": [3,4]}
-        )
-        @stringTrait("test")
-        string MyStringShape
-        """
+            // Apply the structuredTrait to the string.
+            @structuredTrait(
+                lorem: "This is a custom trait!",
+                ipsum: "lorem and ipsum are both required values.",
+                dolor: {"first": [1,2], "second": [3,4]}
+            )
+            @stringTrait("test")
+            string MyStringShape
+            """
         let model = try Smithy().parse(smithy)
         XCTAssertNoThrow(try model.validate())
     }
 
     func testHttpResponseTestsTrait() throws {
         let smithy = """
-        namespace smithy.example
+            namespace smithy.example
 
-        use smithy.test#httpResponseTests
+            use smithy.test#httpResponseTests
 
-        @protocolDefinition
-        @trait(selector: "service")
-        structure exampleProtocol {}
+            @protocolDefinition
+            @trait(selector: "service")
+            structure exampleProtocol {}
 
-        @http(method: "POST", uri: "/")
-        @httpResponseTests([
-            {
-                id: "say_goodbye",
-                protocol: exampleProtocol,
-                params: {farewell: "Bye"},
-                code: 200,
-                headers: {
-                    "X-Farewell": "Bye",
-                    "Content-Length": "0"
+            @http(method: "POST", uri: "/")
+            @httpResponseTests([
+                {
+                    id: "say_goodbye",
+                    protocol: exampleProtocol,
+                    params: {farewell: "Bye"},
+                    code: 200,
+                    headers: {
+                        "X-Farewell": "Bye",
+                        "Content-Length": "0"
+                    }
                 }
+            ])
+            operation SayGoodbye {
+                output: SayGoodbyeOutput
             }
-        ])
-        operation SayGoodbye {
-            output: SayGoodbyeOutput
-        }
 
-        structure SayGoodbyeOutput {
-            @httpHeader("X-Farewell")
-            farewell: String,
-        }
-        """
+            structure SayGoodbyeOutput {
+                @httpHeader("X-Farewell")
+                farewell: String,
+            }
+            """
         let model = try Smithy().parse(smithy)
         XCTAssertNoThrow(try model.validate())
     }
 
     func testApplyExamplesTrait() throws {
         let smithy = """
-        structure MyOperationInput {}
-        structure MyOperationOutput {}
-        @readonly
-        operation MyOperation {
-            input: MyOperationInput,
-            output: MyOperationOutput
-        }
+            structure MyOperationInput {}
+            structure MyOperationOutput {}
+            @readonly
+            operation MyOperation {
+                input: MyOperationInput,
+                output: MyOperationOutput
+            }
 
-        apply MyOperation @examples([
-            {
-                title: "Invoke MyOperation",
-                input: {
-                    tags: ["foo", "baz", "bar"],
+            apply MyOperation @examples([
+                {
+                    title: "Invoke MyOperation",
+                    input: {
+                        tags: ["foo", "baz", "bar"],
+                    },
+                    output: {
+                        status: "PENDING",
+                    }
                 },
-                output: {
-                    status: "PENDING",
-                }
-            },
-            {
-                title: "Another example for MyOperation",
-                input: {
-                    foo: "baz",
+                {
+                    title: "Another example for MyOperation",
+                    input: {
+                        foo: "baz",
+                    },
+                    output: {
+                        status: "PENDING",
+                    }
                 },
-                output: {
-                    status: "PENDING",
-                }
-            },
-        ])
-        """
+            ])
+            """
         let model = try Smithy().parse(smithy)
         XCTAssertNoThrow(try model.validate())
         let myOperation = try XCTUnwrap(model.shape(for: "MyOperation"))
@@ -374,17 +375,17 @@ class ParserTests: XCTestCase {
 
     func testProtocolDefinitionTrait() throws {
         let smithy = """
-        namespace soto.example
+            namespace soto.example
 
-        @protocolDefinition(noInlineDocumentSupport: true)
-        @trait(selector: "service")
-        structure jsonExample {}
+            @protocolDefinition(noInlineDocumentSupport: true)
+            @trait(selector: "service")
+            structure jsonExample {}
 
-        @jsonExample
-        service WeatherService {
-            version: "2017-02-11",
-        }
-        """
+            @jsonExample
+            service WeatherService {
+                version: "2017-02-11",
+            }
+            """
         let model = try Smithy().parse(smithy)
         XCTAssertNoThrow(try model.validate())
         let jsonExample = try XCTUnwrap(model.shape(for: "soto.example#jsonExample"))
@@ -394,47 +395,47 @@ class ParserTests: XCTestCase {
 
     func testMqttProtocolTraits() throws {
         let smithy = """
-        use smithy.mqtt#subscribe
-        use smithy.mqtt#topicLabel
+            use smithy.mqtt#subscribe
+            use smithy.mqtt#topicLabel
 
-        @subscribe("events/{id}")
-        operation SubscribeForEvents {
-            input: SubscribeForEventsInput,
-            output: SubscribeForEventsOutput
-        }
+            @subscribe("events/{id}")
+            operation SubscribeForEvents {
+                input: SubscribeForEventsInput,
+                output: SubscribeForEventsOutput
+            }
 
-        structure SubscribeForEventsInput {
-            @required
-            @topicLabel
-            id: String,
-        }
+            structure SubscribeForEventsInput {
+                @required
+                @topicLabel
+                id: String,
+            }
 
-        structure SubscribeForEventsOutput {
-            events: EventStream,
-        }
+            structure SubscribeForEventsOutput {
+                events: EventStream,
+            }
 
-        @streaming
-        union EventStream {
-            message: Event,
-        }
+            @streaming
+            union EventStream {
+                message: Event,
+            }
 
-        structure Event {
-            message: String,
-        }
-        """
+            structure Event {
+                message: String,
+            }
+            """
         let model = try Smithy().parse(smithy)
         XCTAssertNoThrow(try model.validate())
     }
 
     func testEnumShape() throws {
         let smithy = """
-        $version: "2"
-        namespace soto.example
-        enum Number {
-            one
-            two = "TWO"
-        }
-        """
+            $version: "2"
+            namespace soto.example
+            enum Number {
+                one
+                two = "TWO"
+            }
+            """
         let model = try Smithy().parse(smithy)
         XCTAssertNoThrow(try model.validate())
         let shape = try XCTUnwrap(model.shape(for: "soto.example#Number"))
@@ -447,13 +448,13 @@ class ParserTests: XCTestCase {
 
     func testIntEnumShape() throws {
         let smithy = """
-        $version: "2"
-        namespace soto.example
-        intEnum Number {
-            one = 1
-            two = 2
-        }
-        """
+            $version: "2"
+            namespace soto.example
+            intEnum Number {
+                one = 1
+                two = 2
+            }
+            """
         let model = try Smithy().parse(smithy)
         XCTAssertNoThrow(try model.validate())
         let shape = try XCTUnwrap(model.shape(for: "soto.example#Number"))

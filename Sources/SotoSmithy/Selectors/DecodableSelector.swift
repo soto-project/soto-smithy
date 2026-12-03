@@ -23,6 +23,6 @@ struct DecodableSelector: Decodable {
     }
 
     func select(using model: Model, shape: Shape) -> Bool {
-        return self.selector.select(using: model, shape: shape)
+        self.selector.select(using: model, shape: shape)
     }
 }

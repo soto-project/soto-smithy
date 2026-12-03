@@ -18,15 +18,15 @@ import XCTest
 class ShapeTests: XCTestCase {
     func testBlobShape() throws {
         let json = """
-        {
-            "smithy": "1.0",
-            "shapes": {
-                "smithy.example#Blob": {
-                    "type": "blob"
+            {
+                "smithy": "1.0",
+                "shapes": {
+                    "smithy.example#Blob": {
+                        "type": "blob"
+                    }
                 }
             }
-        }
-        """
+            """
         let model = try Smithy().decodeAST(from: Data(json.utf8))
         try model.validate()
         XCTAssert(model.shape(for: ShapeId(rawValue: "smithy.example#Blob")) is BlobShape)
@@ -34,15 +34,15 @@ class ShapeTests: XCTestCase {
 
     func testBooleanShape() throws {
         let json = """
-        {
-            "smithy": "1.0",
-            "shapes": {
-                "smithy.example#Bool": {
-                    "type": "boolean"
+            {
+                "smithy": "1.0",
+                "shapes": {
+                    "smithy.example#Bool": {
+                        "type": "boolean"
+                    }
                 }
             }
-        }
-        """
+            """
         let model = try Smithy().decodeAST(from: Data(json.utf8))
         try model.validate()
         XCTAssert(model.shape(for: ShapeId(rawValue: "smithy.example#Bool")) is BooleanShape)
@@ -50,15 +50,15 @@ class ShapeTests: XCTestCase {
 
     func testByteShape() throws {
         let json = """
-        {
-            "smithy": "1.0",
-            "shapes": {
-                "smithy.example#Byte": {
-                    "type": "byte"
+            {
+                "smithy": "1.0",
+                "shapes": {
+                    "smithy.example#Byte": {
+                        "type": "byte"
+                    }
                 }
             }
-        }
-        """
+            """
         let model = try Smithy().decodeAST(from: Data(json.utf8))
         try model.validate()
         XCTAssert(model.shape(for: ShapeId(rawValue: "smithy.example#Byte")) is ByteShape)
@@ -66,15 +66,15 @@ class ShapeTests: XCTestCase {
 
     func testShortShape() throws {
         let json = """
-        {
-            "smithy": "1.0",
-            "shapes": {
-                "smithy.example#Short": {
-                    "type": "short"
+            {
+                "smithy": "1.0",
+                "shapes": {
+                    "smithy.example#Short": {
+                        "type": "short"
+                    }
                 }
             }
-        }
-        """
+            """
         let model = try Smithy().decodeAST(from: Data(json.utf8))
         try model.validate()
         XCTAssert(model.shape(for: ShapeId(rawValue: "smithy.example#Short")) is ShortShape)
@@ -82,15 +82,15 @@ class ShapeTests: XCTestCase {
 
     func testIntegerShape() throws {
         let json = """
-        {
-            "smithy": "1.0",
-            "shapes": {
-                "smithy.example#Integer": {
-                    "type": "integer"
+            {
+                "smithy": "1.0",
+                "shapes": {
+                    "smithy.example#Integer": {
+                        "type": "integer"
+                    }
                 }
             }
-        }
-        """
+            """
         let model = try Smithy().decodeAST(from: Data(json.utf8))
         try model.validate()
         XCTAssert(model.shape(for: ShapeId(rawValue: "smithy.example#Integer")) is IntegerShape)
@@ -98,15 +98,15 @@ class ShapeTests: XCTestCase {
 
     func testLongShape() throws {
         let json = """
-        {
-            "smithy": "1.0",
-            "shapes": {
-                "smithy.example#Long": {
-                    "type": "long"
+            {
+                "smithy": "1.0",
+                "shapes": {
+                    "smithy.example#Long": {
+                        "type": "long"
+                    }
                 }
             }
-        }
-        """
+            """
         let model = try Smithy().decodeAST(from: Data(json.utf8))
         try model.validate()
         XCTAssert(model.shape(for: ShapeId(rawValue: "smithy.example#Long")) is LongShape)
@@ -114,15 +114,15 @@ class ShapeTests: XCTestCase {
 
     func testFloatShape() throws {
         let json = """
-        {
-            "smithy": "1.0",
-            "shapes": {
-                "smithy.example#Float": {
-                    "type": "float"
+            {
+                "smithy": "1.0",
+                "shapes": {
+                    "smithy.example#Float": {
+                        "type": "float"
+                    }
                 }
             }
-        }
-        """
+            """
         let model = try Smithy().decodeAST(from: Data(json.utf8))
         try model.validate()
         XCTAssert(model.shape(for: ShapeId(rawValue: "smithy.example#Float")) is FloatShape)
@@ -130,15 +130,15 @@ class ShapeTests: XCTestCase {
 
     func testDoubleShape() throws {
         let json = """
-        {
-            "smithy": "1.0",
-            "shapes": {
-                "smithy.example#Double": {
-                    "type": "double"
+            {
+                "smithy": "1.0",
+                "shapes": {
+                    "smithy.example#Double": {
+                        "type": "double"
+                    }
                 }
             }
-        }
-        """
+            """
         let model = try Smithy().decodeAST(from: Data(json.utf8))
         try model.validate()
         XCTAssert(model.shape(for: ShapeId(rawValue: "smithy.example#Double")) is DoubleShape)
@@ -146,15 +146,15 @@ class ShapeTests: XCTestCase {
 
     func testBigIntegerShape() throws {
         let json = """
-        {
-            "smithy": "1.0",
-            "shapes": {
-                "smithy.example#BigInteger": {
-                    "type": "bigInteger"
+            {
+                "smithy": "1.0",
+                "shapes": {
+                    "smithy.example#BigInteger": {
+                        "type": "bigInteger"
+                    }
                 }
             }
-        }
-        """
+            """
         let model = try Smithy().decodeAST(from: Data(json.utf8))
         try model.validate()
         XCTAssert(model.shape(for: ShapeId(rawValue: "smithy.example#BigInteger")) is BigIntegerShape)
@@ -162,15 +162,15 @@ class ShapeTests: XCTestCase {
 
     func testBigDecimalShape() throws {
         let json = """
-        {
-            "smithy": "1.0",
-            "shapes": {
-                "smithy.example#BigDecimal": {
-                    "type": "bigDecimal"
+            {
+                "smithy": "1.0",
+                "shapes": {
+                    "smithy.example#BigDecimal": {
+                        "type": "bigDecimal"
+                    }
                 }
             }
-        }
-        """
+            """
         let model = try Smithy().decodeAST(from: Data(json.utf8))
         try model.validate()
         XCTAssert(model.shape(for: ShapeId(rawValue: "smithy.example#BigDecimal")) is BigDecimalShape)
@@ -178,15 +178,15 @@ class ShapeTests: XCTestCase {
 
     func testTimestamp() throws {
         let json = """
-        {
-            "smithy": "1.0",
-            "shapes": {
-                "smithy.example#Timestamp": {
-                    "type": "timestamp"
+            {
+                "smithy": "1.0",
+                "shapes": {
+                    "smithy.example#Timestamp": {
+                        "type": "timestamp"
+                    }
                 }
             }
-        }
-        """
+            """
         let model = try Smithy().decodeAST(from: Data(json.utf8))
         try model.validate()
         XCTAssert(model.shape(for: ShapeId(rawValue: "smithy.example#Timestamp")) is TimestampShape)
@@ -194,15 +194,15 @@ class ShapeTests: XCTestCase {
 
     func testDocument() throws {
         let json = """
-        {
-            "smithy": "1.0",
-            "shapes": {
-                "smithy.example#Document": {
-                    "type": "document"
+            {
+                "smithy": "1.0",
+                "shapes": {
+                    "smithy.example#Document": {
+                        "type": "document"
+                    }
                 }
             }
-        }
-        """
+            """
         let model = try Smithy().decodeAST(from: Data(json.utf8))
         try model.validate()
         XCTAssert(model.shape(for: ShapeId(rawValue: "smithy.example#Document")) is DocumentShape)
@@ -210,17 +210,17 @@ class ShapeTests: XCTestCase {
 
     func testList() throws {
         let json = """
-        {
-            "smithy": "1.0",
-            "shapes": {
-                "smithy.example#Integer": { "type": "integer" },
-                "smithy.example#List": {
-                    "type": "list",
-                    "member": { "target": "smithy.example#Integer" }
+            {
+                "smithy": "1.0",
+                "shapes": {
+                    "smithy.example#Integer": { "type": "integer" },
+                    "smithy.example#List": {
+                        "type": "list",
+                        "member": { "target": "smithy.example#Integer" }
+                    }
                 }
             }
-        }
-        """
+            """
         let model = try Smithy().decodeAST(from: Data(json.utf8))
         try model.validate()
         let list = try XCTUnwrap(model.shape(for: ShapeId(rawValue: "smithy.example#List")) as? ListShape)
@@ -229,17 +229,17 @@ class ShapeTests: XCTestCase {
 
     func testSet() throws {
         let json = """
-        {
-            "smithy": "1.0",
-            "shapes": {
-                "smithy.example#Integer": { "type": "integer" },
-                "smithy.example#Set": {
-                    "type": "set",
-                    "member": { "target": "smithy.example#Integer" }
+            {
+                "smithy": "1.0",
+                "shapes": {
+                    "smithy.example#Integer": { "type": "integer" },
+                    "smithy.example#Set": {
+                        "type": "set",
+                        "member": { "target": "smithy.example#Integer" }
+                    }
                 }
             }
-        }
-        """
+            """
         let model = try Smithy().decodeAST(from: Data(json.utf8))
         try model.validate()
         let set = try XCTUnwrap(model.shape(for: ShapeId(rawValue: "smithy.example#Set")) as? SetShape)
@@ -248,19 +248,19 @@ class ShapeTests: XCTestCase {
 
     func testMap() throws {
         let json = """
-        {
-            "smithy": "1.0",
-            "shapes": {
-                "smithy.example#Key": { "type": "string" },
-                "smithy.example#Value": { "type": "integer" },
-                "smithy.example#Map": {
-                    "type": "map",
-                    "key": { "target": "smithy.example#Key" },
-                    "value": { "target": "smithy.example#Value" }
+            {
+                "smithy": "1.0",
+                "shapes": {
+                    "smithy.example#Key": { "type": "string" },
+                    "smithy.example#Value": { "type": "integer" },
+                    "smithy.example#Map": {
+                        "type": "map",
+                        "key": { "target": "smithy.example#Key" },
+                        "value": { "target": "smithy.example#Value" }
+                    }
                 }
             }
-        }
-        """
+            """
         let model = try Smithy().decodeAST(from: Data(json.utf8))
         try model.validate()
         let map = try XCTUnwrap(model.shape(for: ShapeId(rawValue: "smithy.example#Map")) as? MapShape)
@@ -270,21 +270,21 @@ class ShapeTests: XCTestCase {
 
     func testStructure() throws {
         let json = """
-        {
-            "smithy": "1.0",
-            "shapes": {
-                "smithy.example#Name": { "type": "string" },
-                "smithy.example#Age": { "type": "integer" },
-                "smithy.example#Structure": {
-                    "type": "structure",
-                    "members" : {
-                        "name": { "target": "smithy.example#Name" },
-                        "age": { "target": "smithy.example#Age" }
+            {
+                "smithy": "1.0",
+                "shapes": {
+                    "smithy.example#Name": { "type": "string" },
+                    "smithy.example#Age": { "type": "integer" },
+                    "smithy.example#Structure": {
+                        "type": "structure",
+                        "members" : {
+                            "name": { "target": "smithy.example#Name" },
+                            "age": { "target": "smithy.example#Age" }
+                        }
                     }
                 }
             }
-        }
-        """
+            """
         let model = try Smithy().decodeAST(from: Data(json.utf8))
         try model.validate()
         let structure = try XCTUnwrap(model.shape(for: ShapeId(rawValue: "smithy.example#Structure")) as? StructureShape)
@@ -294,21 +294,21 @@ class ShapeTests: XCTestCase {
 
     func testUnion() throws {
         let json = """
-        {
-            "smithy": "1.0",
-            "shapes": {
-                "smithy.example#Name": { "type": "string" },
-                "smithy.example#Age": { "type": "integer" },
-                "smithy.example#Union": {
-                    "type": "union",
-                    "members" : {
-                        "name": { "target": "smithy.example#Name" },
-                        "age": { "target": "smithy.example#Age" }
+            {
+                "smithy": "1.0",
+                "shapes": {
+                    "smithy.example#Name": { "type": "string" },
+                    "smithy.example#Age": { "type": "integer" },
+                    "smithy.example#Union": {
+                        "type": "union",
+                        "members" : {
+                            "name": { "target": "smithy.example#Name" },
+                            "age": { "target": "smithy.example#Age" }
+                        }
                     }
                 }
             }
-        }
-        """
+            """
         let model = try Smithy().decodeAST(from: Data(json.utf8))
         try model.validate()
         let structure = try XCTUnwrap(model.shape(for: ShapeId(rawValue: "smithy.example#Union")) as? UnionShape)
@@ -318,16 +318,16 @@ class ShapeTests: XCTestCase {
 
     func testService() throws {
         let json = """
-        {
-            "smithy": "1.0",
-            "shapes": {
-                "smithy.example#Service": {
-                    "type": "service",
-                    "version": "10-10-20"
+            {
+                "smithy": "1.0",
+                "shapes": {
+                    "smithy.example#Service": {
+                        "type": "service",
+                        "version": "10-10-20"
+                    }
                 }
             }
-        }
-        """
+            """
         let model = try Smithy().decodeAST(from: Data(json.utf8))
         try model.validate()
         let service = try XCTUnwrap(model.shape(for: ShapeId(rawValue: "smithy.example#Service")) as? ServiceShape)
@@ -336,31 +336,31 @@ class ShapeTests: XCTestCase {
 
     func testOperation() throws {
         let json = """
-        {
-            "smithy": "1.0",
-            "shapes": {
-                "smithy.example#Service": {
-                    "type": "service",
-                    "version": "10-10-20",
-                    "operations": [
-                        { "target": "smithy.example#Operation1" },
-                        { "target": "smithy.example#Operation2" }
-                    ]
-                },
-                "smithy.example#Operation1": {
-                    "type": "operation",
-                    "input": { "target": "smithy.example#Int" }
-                },
-                "smithy.example#Operation2": {
-                    "type": "operation",
-                    "output": { "target": "smithy.example#String" }
-                },
-                "smithy.example#Int": { "type": "integer" },
-                "smithy.example#String": { "type": "string" },
+            {
+                "smithy": "1.0",
+                "shapes": {
+                    "smithy.example#Service": {
+                        "type": "service",
+                        "version": "10-10-20",
+                        "operations": [
+                            { "target": "smithy.example#Operation1" },
+                            { "target": "smithy.example#Operation2" }
+                        ]
+                    },
+                    "smithy.example#Operation1": {
+                        "type": "operation",
+                        "input": { "target": "smithy.example#Int" }
+                    },
+                    "smithy.example#Operation2": {
+                        "type": "operation",
+                        "output": { "target": "smithy.example#String" }
+                    },
+                    "smithy.example#Int": { "type": "integer" },
+                    "smithy.example#String": { "type": "string" },
 
+                }
             }
-        }
-        """
+            """
         let model = try Smithy().decodeAST(from: Data(json.utf8))
         try model.validate()
         let service = try XCTUnwrap(model.shape(for: ShapeId(rawValue: "smithy.example#Service")) as? ServiceShape)

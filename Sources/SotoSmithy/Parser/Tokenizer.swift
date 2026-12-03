@@ -34,11 +34,11 @@ struct Tokenizer {
         }
 
         static func == (lhs: Self, rhs: Tokenizer.Token.TokenType) -> Bool {
-            return lhs.type == rhs
+            lhs.type == rhs
         }
 
         static func != (lhs: Self, rhs: Tokenizer.Token.TokenType) -> Bool {
-            return lhs.type != rhs
+            lhs.type != rhs
         }
 
         var description: String {
@@ -77,7 +77,7 @@ struct Tokenizer {
     }
 
     static func set(from string: String) -> Set<Character> {
-        return .init(string.map { $0 })
+        .init(string.map { $0 })
     }
 
     func tokenize(_ smithy: String) throws -> [Token] {
@@ -214,13 +214,15 @@ struct Tokenizer {
             return line.dropFirst(numSpaces)
         }
         // construct string (merge any string ending with "\" with the next line
-        return String(linesNoIndent.reduce("") {
-            if $0.last == "\\" {
-                return "\($0.dropLast())\($1)"
-            } else {
-                return "\($0)\n\($1)"
-            }
-        }.dropFirst())
+        return String(
+            linesNoIndent.reduce("") {
+                if $0.last == "\\" {
+                    return "\($0.dropLast())\($1)"
+                } else {
+                    return "\($0)\n\($1)"
+                }
+            }.dropFirst()
+        )
     }
 
     func readDocumentationComment(from parser: inout Parser) throws -> Substring? {

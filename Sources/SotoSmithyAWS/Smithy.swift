@@ -45,6 +45,13 @@ extension Smithy {
             AwsProtocolsEc2QueryTrait.self,
             AwsProtocolsRestXmlTrait.self,
             AwsProtocolsEc2QueryNameTrait.self,
+            SmithyProtocolsRPCv2CBORTrait.self,
+            // Endpoint traits
+            AwsEndpointModifierTrait.self,
+            AwsStandardRegionalEndpointsTrait.self,
+            AwsStandardPartitionalEndpointsTrait.self,
+            AwsEndpointDualStackOnlyTrait.self,
+            AwsEndpointRulesBasedEndpointsTrait.self,
             // IAM traits
             AwsIAMAction.self,
             AwsIAMActionName.self,

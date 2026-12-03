@@ -27,7 +27,7 @@ public struct ShapeId: Equatable, Hashable, RawRepresentable {
 
     /// namespace
     public var namespace: String? {
-        return self.rawValue.firstIndex(of: "#").map { return String(rawValue[rawValue.startIndex..<$0]) }
+        self.rawValue.firstIndex(of: "#").map { String(rawValue[rawValue.startIndex..<$0]) }
     }
 
     /// shape
@@ -39,7 +39,7 @@ public struct ShapeId: Equatable, Hashable, RawRepresentable {
 
     /// member
     public var member: String? {
-        return self.rawValue.firstIndex(of: "$").map { return String(rawValue[rawValue.index(after: $0)..<rawValue.endIndex]) }
+        self.rawValue.firstIndex(of: "$").map { String(rawValue[rawValue.index(after: $0)..<rawValue.endIndex]) }
     }
 
     /// root shape id
@@ -69,11 +69,11 @@ extension ShapeId: ExpressibleByStringLiteral {
 }
 
 extension ShapeId: CustomStringConvertible {
-    public var description: String { return self.rawValue }
+    public var description: String { self.rawValue }
 }
 
 extension ShapeId: Comparable {
     public static func < (lhs: ShapeId, rhs: ShapeId) -> Bool {
-        return lhs.rawValue < rhs.rawValue
+        lhs.rawValue < rhs.rawValue
     }
 }

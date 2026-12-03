@@ -35,16 +35,20 @@ public struct HttpErrorTrait: SingleValueTrait {
 /// Binds a structure member to an HTTP header.
 public struct HttpHeaderTrait: SingleValueTrait {
     public static let staticName: ShapeId = "smithy.api#httpHeader"
-    public var selector: Selector { TargetSelector(OrSelector(
-        TypeSelector<BooleanShape>(),
-        NumberSelector(),
-        TypeSelector<StringShape>(),
-        TypeSelector<EnumShape>(),
-        TypeSelector<TimestampShape>(),
-        // TODO: really need to check member of List/Set
-        TypeSelector<ListShape>(),
-        TypeSelector<SetShape>()
-    )) }
+    public var selector: Selector {
+        TargetSelector(
+            OrSelector(
+                TypeSelector<BooleanShape>(),
+                NumberSelector(),
+                TypeSelector<StringShape>(),
+                TypeSelector<EnumShape>(),
+                TypeSelector<TimestampShape>(),
+                // TODO: really need to check member of List/Set
+                TypeSelector<ListShape>(),
+                TypeSelector<SetShape>()
+            )
+        )
+    }
     public var value: String
     public init(value: String) {
         self.value = value
@@ -54,29 +58,37 @@ public struct HttpHeaderTrait: SingleValueTrait {
 /// Binds an operation input structure member to an HTTP label.
 public struct HttpLabelTrait: StaticTrait {
     public static let staticName: ShapeId = "smithy.api#httpLabel"
-    public var selector: Selector { AndSelector(
-        TargetSelector(OrSelector(
-            TypeSelector<BooleanShape>(),
-            NumberSelector(),
-            TypeSelector<StringShape>(),
-            TypeSelector<EnumShape>(),
-            TypeSelector<TimestampShape>()
-        )),
-        TraitSelector<RequiredTrait>()
-    ) }
+    public var selector: Selector {
+        AndSelector(
+            TargetSelector(
+                OrSelector(
+                    TypeSelector<BooleanShape>(),
+                    NumberSelector(),
+                    TypeSelector<StringShape>(),
+                    TypeSelector<EnumShape>(),
+                    TypeSelector<TimestampShape>()
+                )
+            ),
+            TraitSelector<RequiredTrait>()
+        )
+    }
     public init() {}
 }
 
 /// Binds a single structure member to the body of an HTTP request.
 public struct HttpPayloadTrait: StaticTrait {
     public static let staticName: ShapeId = "smithy.api#httpPayload"
-    public var selector: Selector { TargetSelector(OrSelector(
-        TypeSelector<StringShape>(),
-        TypeSelector<BlobShape>(),
-        TypeSelector<StructureShape>(),
-        TypeSelector<UnionShape>(),
-        TypeSelector<DocumentShape>()
-    )) }
+    public var selector: Selector {
+        TargetSelector(
+            OrSelector(
+                TypeSelector<StringShape>(),
+                TypeSelector<BlobShape>(),
+                TypeSelector<StructureShape>(),
+                TypeSelector<UnionShape>(),
+                TypeSelector<DocumentShape>()
+            )
+        )
+    }
     public init() {}
 }
 
@@ -93,16 +105,20 @@ public struct HttpPrefixHeadersTrait: SingleValueTrait {
 /// Binds an operation input structure member to a query string parameter.
 public struct HttpQueryTrait: SingleValueTrait {
     public static let staticName: ShapeId = "smithy.api#httpQuery"
-    public var selector: Selector { TargetSelector(OrSelector(
-        TypeSelector<BooleanShape>(),
-        NumberSelector(),
-        TypeSelector<StringShape>(),
-        TypeSelector<EnumShape>(),
-        TypeSelector<TimestampShape>(),
-        // TODO: really need to check member of List/Set
-        TypeSelector<ListShape>(),
-        TypeSelector<SetShape>()
-    )) }
+    public var selector: Selector {
+        TargetSelector(
+            OrSelector(
+                TypeSelector<BooleanShape>(),
+                NumberSelector(),
+                TypeSelector<StringShape>(),
+                TypeSelector<EnumShape>(),
+                TypeSelector<TimestampShape>(),
+                // TODO: really need to check member of List/Set
+                TypeSelector<ListShape>(),
+                TypeSelector<SetShape>()
+            )
+        )
+    }
     public var value: String
     public init(value: String) {
         self.value = value

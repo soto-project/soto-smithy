@@ -61,16 +61,18 @@ public struct IdRefTrait: StaticTrait {
 /// Constrains a shape to minimum and maximum number of elements or size.
 public struct LengthTrait: StaticTrait {
     public static let staticName: ShapeId = "smithy.api#length"
-    public var selector: Selector { OrTargetSelector(
-        OrSelector(
-            TypeSelector<ListShape>(),
-            TypeSelector<SetShape>(),
-            TypeSelector<MapShape>(),
-            TypeSelector<StringShape>(),
-            TypeSelector<EnumShape>(),
-            TypeSelector<BlobShape>()
+    public var selector: Selector {
+        OrTargetSelector(
+            OrSelector(
+                TypeSelector<ListShape>(),
+                TypeSelector<SetShape>(),
+                TypeSelector<MapShape>(),
+                TypeSelector<StringShape>(),
+                TypeSelector<EnumShape>(),
+                TypeSelector<BlobShape>()
+            )
         )
-    ) }
+    }
     public let min: Int?
     public let max: Int?
 
@@ -83,12 +85,14 @@ public struct LengthTrait: StaticTrait {
 /// Restricts string shape values to a specified regular expression.
 public struct PatternTrait: SingleValueTrait {
     public static let staticName: ShapeId = "smithy.api#pattern"
-    public var selector: Selector { OrTargetSelector(
-        OrSelector(
-            TypeSelector<StringShape>(),
-            TypeSelector<EnumShape>()
+    public var selector: Selector {
+        OrTargetSelector(
+            OrSelector(
+                TypeSelector<StringShape>(),
+                TypeSelector<EnumShape>()
+            )
         )
-    ) }
+    }
     public var value: String
     public init(value: String) {
         self.value = value

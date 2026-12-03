@@ -15,8 +15,8 @@
 /// Reference to trait structure defined in Smithy file
 public struct CustomTrait: Trait {
     public let shapeId: ShapeId
-    public var selector: Selector { return CustomTraitSelector(self.shapeId) }
-    public var traitName: ShapeId { return self.shapeId }
+    public var selector: Selector { CustomTraitSelector(self.shapeId) }
+    public var traitName: ShapeId { self.shapeId }
     public var parameters: Document
 
     public func validate(using model: Model, shape: Shape) throws {

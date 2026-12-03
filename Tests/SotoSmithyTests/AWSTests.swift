@@ -25,142 +25,148 @@ class AWSTraitTests: XCTestCase {
     }
 
     func testIAMConditionKeysTrait() {
-        self.testJson("""
-        {
-            "smithy": "1.0",
-            "shapes": {
-                "smithy.example#MyService": {
-                    "type": "service",
-                    "version": "2017-02-11",
-                    "resources": [
-                        {
-                            "target": "smithy.example#MyResource"
-                        }
-                    ],
-                    "traits": {
-                        "aws.api#service": {
-                            "sdkId": "My Value",
-                            "arnNamespace": "myservice"
-                        },
-                        "aws.iam#defineConditionKeys": {
-                            "otherservice:Bar": {
-                                "type": "String"
+        self.testJson(
+            """
+            {
+                "smithy": "1.0",
+                "shapes": {
+                    "smithy.example#MyService": {
+                        "type": "service",
+                        "version": "2017-02-11",
+                        "resources": [
+                            {
+                                "target": "smithy.example#MyResource"
+                            }
+                        ],
+                        "traits": {
+                            "aws.api#service": {
+                                "sdkId": "My Value",
+                                "arnNamespace": "myservice"
+                            },
+                            "aws.iam#defineConditionKeys": {
+                                "otherservice:Bar": {
+                                    "type": "String"
+                                }
                             }
                         }
-                    }
-                },
-                "smithy.example#MyResource": {
-                    "type": "resource",
-                    "identifiers": {
-                        "foo": {
-                            "target": "smithy.api#String"
+                    },
+                    "smithy.example#MyResource": {
+                        "type": "resource",
+                        "identifiers": {
+                            "foo": {
+                                "target": "smithy.api#String"
+                            }
+                        },
+                        "operations": [
+                            {
+                                "target": "smithy.example#MyOperation"
+                            }
+                        ],
+                        "traits": {
+                            "aws.iam#conditionKeys": [
+                                "otherservice:Bar"
+                            ]
                         }
                     },
-                    "operations": [
-                        {
-                            "target": "smithy.example#MyOperation"
+                    "smithy.example#MyOperation": {
+                        "type": "operation",
+                        "traits": {
+                            "aws.iam#conditionKeys": [
+                                "aws:region"
+                            ]
                         }
-                    ],
-                    "traits": {
-                        "aws.iam#conditionKeys": [
-                            "otherservice:Bar"
-                        ]
-                    }
-                },
-                "smithy.example#MyOperation": {
-                    "type": "operation",
-                    "traits": {
-                        "aws.iam#conditionKeys": [
-                            "aws:region"
-                        ]
                     }
                 }
             }
-        }
-        """)
+            """
+        )
     }
 
     func testIAMDefineConditionKeysTrait() {
-        self.testJson("""
-        {
-            "smithy": "1.0",
-            "shapes": {
-                "smithy.example#MyService": {
-                    "type": "service",
-                    "version": "2017-02-11",
-                    "resources": [
-                        {
-                            "target": "smithy.example#MyResource"
-                        }
-                    ],
-                    "traits": {
-                        "aws.api#service": {
-                            "sdkId": "My Value",
-                            "arnNamespace": "myservice"
-                        },
-                        "aws.iam#defineConditionKeys": {
-                            "otherservice:Bar": {
-                                "type": "String",
-                                "documentation": "The Bar string",
-                                "externalDocumentation": "http://example.com"
+        self.testJson(
+            """
+            {
+                "smithy": "1.0",
+                "shapes": {
+                    "smithy.example#MyService": {
+                        "type": "service",
+                        "version": "2017-02-11",
+                        "resources": [
+                            {
+                                "target": "smithy.example#MyResource"
+                            }
+                        ],
+                        "traits": {
+                            "aws.api#service": {
+                                "sdkId": "My Value",
+                                "arnNamespace": "myservice"
+                            },
+                            "aws.iam#defineConditionKeys": {
+                                "otherservice:Bar": {
+                                    "type": "String",
+                                    "documentation": "The Bar string",
+                                    "externalDocumentation": "http://example.com"
+                                }
                             }
                         }
                     }
                 }
             }
-        }
-        """)
+            """
+        )
     }
 
     func testApiGatewayIntegrationTrait() {
-        self.testJson("""
-        {
-            "smithy": "1.0",
-            "shapes": {
-                "smithy.example#Weather": {
-                    "type": "service",
-                    "version": "2018-03-17",
-                    "traits": {
-                        "aws.protocols#restJson1": {},
-                        "aws.auth#sigv4": {
-                            "name": "weather"
-                        },
-                        "aws.apigateway#integration": {
-                            "type": "aws",
-                            "uri": "arn:aws:apigateway:us-east-1:lambda:path/2015-03-31/functions/arn:aws:lambda:us-east-1:012345678901:function:HelloWorld/invocations",
-                            "httpMethod": "POST",
-                            "credentials": "arn:aws:iam::012345678901:role/apigateway-invoke-lambda-exec-role",
-                            "requestTemplates": {
-                                "application/json": "#set ($root=$input.path('$')) { \\"stage\\": \\"$root.name\\", \\"user-id\\": \\"$root.key\\" }",
-                                "application/xml": "#set ($root=$input.path('$')) <stage>$root.name</stage> "
+        self.testJson(
+            """
+            {
+                "smithy": "1.0",
+                "shapes": {
+                    "smithy.example#Weather": {
+                        "type": "service",
+                        "version": "2018-03-17",
+                        "traits": {
+                            "aws.protocols#restJson1": {},
+                            "aws.auth#sigv4": {
+                                "name": "weather"
                             },
-                            "requestParameters": {
-                                "integration.request.path.stage": "method.request.querystring.version",
-                                "integration.request.querystring.provider": "method.request.querystring.vendor"
-                            },
-                            "cacheNamespace": "cache namespace",
-                            "cacheKeyParameters": [],
-                            "responses": {
-                                "202": {
-                                    "statusCode": "200",
-                                    "responseParameters": {
-                                        "method.response.header.requestId": "integration.response.header.cid"
+                            "aws.apigateway#integration": {
+                                "type": "aws",
+                                "uri": "arn:aws:apigateway:us-east-1:lambda:path/2015-03-31/functions/arn:aws:lambda:us-east-1:012345678901:function:HelloWorld/invocations",
+                                "httpMethod": "POST",
+                                "credentials": "arn:aws:iam::012345678901:role/apigateway-invoke-lambda-exec-role",
+                                "requestTemplates": {
+                                    "application/json": "#set ($root=$input.path('$')) { \\"stage\\": \\"$root.name\\", \\"user-id\\": \\"$root.key\\" }",
+                                    "application/xml": "#set ($root=$input.path('$')) <stage>$root.name</stage> "
+                                },
+                                "requestParameters": {
+                                    "integration.request.path.stage": "method.request.querystring.version",
+                                    "integration.request.querystring.provider": "method.request.querystring.vendor"
+                                },
+                                "cacheNamespace": "cache namespace",
+                                "cacheKeyParameters": [],
+                                "responses": {
+                                    "202": {
+                                        "statusCode": "200",
+                                        "responseParameters": {
+                                            "method.response.header.requestId": "integration.response.header.cid"
+                                        },
+                                        "responseTemplates": {
+                                            "application/json": "#set ($root=$input.path('$')) { \\"stage\\": \\"$root.name\\", \\"user-id\\": \\"$root.key\\" }",
+                                            "application/xml": "#set ($root=$input.path('$')) <stage>$root.name</stage> "
+                                        }
                                     },
-                                    "responseTemplates": {
-                                        "application/json": "#set ($root=$input.path('$')) { \\"stage\\": \\"$root.name\\", \\"user-id\\": \\"$root.key\\" }",
-                                        "application/xml": "#set ($root=$input.path('$')) <stage>$root.name</stage> "
-                                    }
-                                },
-                                "302": {
-                                    "statusCode": "302",
-                                    "responseParameters": {
-                                        "method.response.header.Location": "integration.response.body.redirect.url"
-                                    }
-                                },
-                                "default": {
-                                    "statusCode": "400",
-                                    "responseParameters": {
-                                        "method.response.header.test-method-response-header": "'static value'"
+                                    "302": {
+                                        "statusCode": "302",
+                                        "responseParameters": {
+                                            "method.response.header.Location": "integration.response.body.redirect.url"
+                                        }
+                                    },
+                                    "default": {
+                                        "statusCode": "400",
+                                        "responseParameters": {
+                                            "method.response.header.test-method-response-header": "'static value'"
+                                        }
                                     }
                                 }
                             }
@@ -168,7 +174,7 @@ class AWSTraitTests: XCTestCase {
                     }
                 }
             }
-        }
-        """)
+            """
+        )
     }
 }

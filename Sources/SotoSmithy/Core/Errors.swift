@@ -19,7 +19,7 @@ public protocol SmithyError: Error {
 }
 
 extension SmithyError {
-    public var context: SmithyErrorContext? { return nil }
+    public var context: SmithyErrorContext? { nil }
 }
 
 /// Context for error. The line it happened on, the line and column number

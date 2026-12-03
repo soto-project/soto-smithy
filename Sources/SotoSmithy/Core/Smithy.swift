@@ -50,7 +50,7 @@ public struct Smithy {
                 OperationShape.self,
                 ResourceShape.self,
                 // Apply shape
-                ApplyShape.self
+                ApplyShape.self,
             ])
 
             Smithy.registerTraitTypes(
@@ -171,7 +171,7 @@ public struct Smithy {
 
     /// Register trait types with Smithy. All `StaticTrait` have to be registered if you want to decode them
     /// - Parameter traitTypes: List of traits to register
-    public static func registerTraitTypes(_ traitTypes: StaticTrait.Type ...) {
+    public static func registerTraitTypes(_ traitTypes: StaticTrait.Type...) {
         TraitList.registerTraitTypes(traitTypes)
     }
 

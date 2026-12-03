@@ -62,6 +62,6 @@ struct TokenParser {
     }
 
     func reachedEnd() -> Bool {
-        return self.position == self.tokens.endIndex
+        self.position == self.tokens.endIndex
     }
 }

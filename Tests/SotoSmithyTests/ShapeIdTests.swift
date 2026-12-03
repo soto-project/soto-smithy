@@ -12,8 +12,9 @@
 //
 //===----------------------------------------------------------------------===//
 
-@testable import SotoSmithy
 import XCTest
+
+@testable import SotoSmithy
 
 class ShapeIdTests: XCTestCase {
     func testNamespace() {
