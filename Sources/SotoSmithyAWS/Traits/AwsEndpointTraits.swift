@@ -38,12 +38,25 @@ public struct AwsStandardRegionalEndpointsTrait: StaticTrait {
         public let endpoint: String
         public let dualStack: Bool?
         public let fips: Bool?
+
+        public init(endpoint: String, dualStack: Bool? = nil, fips: Bool? = nil) {
+            self.endpoint = endpoint
+            self.dualStack = dualStack
+            self.fips = fips
+        }
     }
     public struct RegionSpecialCase: Decodable {
         public let endpoint: String
         public let dualStack: Bool?
         public let fips: Bool?
         public let signingRegion: String?
+
+        public init(endpoint: String, dualStack: Bool? = nil, fips: Bool? = nil, signingRegion: String? = nil) {
+            self.endpoint = endpoint
+            self.dualStack = dualStack
+            self.fips = fips
+            self.signingRegion = signingRegion
+        }
     }
     public let partitionSpecialCases: [String: [PartitionSpecialCase]]?
     public let regionSpecialCases: [String: [RegionSpecialCase]]?
@@ -64,6 +77,13 @@ public struct AwsStandardPartitionalEndpointsTrait: StaticTrait {
         public let region: String?
         public let dualStack: Bool?
         public let fips: Bool?
+
+        public init(endpoint: String? = nil, region: String? = nil, dualStack: Bool? = nil, fips: Bool? = nil) {
+            self.endpoint = endpoint
+            self.region = region
+            self.dualStack = dualStack
+            self.fips = fips
+        }
     }
     public let endpointPatternType: String
     public let partitionEndpointSpecialCases: [String: [PartitionEndpointSpecialCase]]?
